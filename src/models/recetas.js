@@ -32,6 +32,11 @@ const recetasSchema = new Schema(
         },
       },
     },
+    categoria: {
+      type: String,
+      required: true,
+      enum: ["Platos Principales", "Postres", "Desayunos", "Bebidas"],
+    },
   },
   {
     timestamps: true,

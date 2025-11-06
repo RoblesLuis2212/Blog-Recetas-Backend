@@ -1,8 +1,11 @@
 import { Router } from "express";
-import { prueba } from "../controllers/recetas.controllers.js";
+import {
+  crearReceta,
+  listarRecetas,
+} from "../controllers/recetas.controllers.js";
 
 const router = Router();
 
-router.route("/").get(prueba);
+router.route("/").post(crearReceta).get(listarRecetas);
 
 export default router;
