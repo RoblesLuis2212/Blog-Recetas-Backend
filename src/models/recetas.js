@@ -15,6 +15,11 @@ const recetasSchema = new Schema(
       maxLength: 200,
       required: true,
     },
+    ingredientes: {
+      type: String,
+      minLenght: 10,
+      maxLength: 250,
+    },
     preparacion: {
       type: String,
       minLenght: 20,
