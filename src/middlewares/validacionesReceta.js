@@ -17,7 +17,7 @@ const validacionReceta = [
       if (!recetaExistente) {
         return true;
       }
-      if (req.params?.id && recetaExistente.toString() === req.params.id) {
+      if (req.params?.id && recetaExistente._id.toString() === req.params.id) {
         return true;
       }
       throw new Error("Ya existe una receta con este nombre");

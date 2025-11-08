@@ -1,5 +1,6 @@
 import Usuario from "../models/usuarios.js";
 import bcrypt from "bcrypt";
+import generarJWT from "../middlewares/generarJWT.js";
 
 export const crearUsuario = async (req, res) => {
   try {
@@ -49,7 +50,18 @@ export const login = async (req, res) => {
     if (!passwordValido) {
       return res.status(401).json({ mensaje: "contraseña incorrecta" });
     }
-    res.status(200).json({ mensaje: "inicio de sesion exitoso" });
+    //generar token
+    const token = generarJWT(
+      usuarioBuscado.nombreUsuario,
+      usuarioBuscado.email
+    );
+    res
+      .status(200)
+      .json({
+        mensaje: "inicio de sesion exitoso",
+        usuario: usuarioBuscado.nombreUsuario,
+        token,
+      });
   } catch (err) {
     console.error(err);
     res.status(500).json({ mensaje: "Ocurrio un error al iniciar sesion" });
